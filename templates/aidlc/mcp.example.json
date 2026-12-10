@@ -1,0 +1,10 @@
+{
+  "aidlcManaged": true,
+  "note": "Copy the servers you use into .vscode/mcp.json. Do not put tokens in this file. Jira sync also works through aidlc story pull and aidlc story push.",
+  "servers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}

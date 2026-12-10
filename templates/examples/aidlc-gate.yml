@@ -1,0 +1,31 @@
+name: AIDLC gate
+
+on:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Check published stories at their current phase
+        shell: bash
+        run: |
+          shopt -s nullglob
+          status=0
+          found=0
+          for file in .aidlc/stories/*.json; do
+            case "$file" in
+              *DRAFT-*) echo "Skipping $file"; continue ;;
+            esac
+            found=1
+            npx aidlc gate check --story "$file" || status=1
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No published AIDLC stories."
+          fi
+          exit $status
